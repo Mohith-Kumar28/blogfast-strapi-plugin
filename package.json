@@ -1,0 +1,79 @@
+{
+  "name": "@blogfast/strapi-plugin",
+  "version": "0.1.1",
+  "description": "Connect your blog collection to BlogFast with a limited access token, check its fields and see the articles it published.",
+  "keywords": [
+    "strapi",
+    "strapi-plugin",
+    "blog",
+    "blogfast",
+    "publishing",
+    "seo"
+  ],
+  "homepage": "https://getblogfast.com/docs/integrations/strapi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mohith-Kumar28/blogfast-strapi-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mohith-Kumar28/blogfast-strapi-plugin/issues",
+    "email": "support@getblogfast.com"
+  },
+  "license": "MIT",
+  "author": "BlogFast <support@getblogfast.com> (https://getblogfast.com)",
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "prepack": "npm run build && npm test && npm run verify",
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json",
+    "verify": "strapi-plugin verify"
+  },
+  "devDependencies": {
+    "@strapi/design-system": "2.7.0",
+    "@strapi/icons": "2.7.0",
+    "@strapi/sdk-plugin": "6.1.1",
+    "@strapi/strapi": "5.67.0",
+    "@types/node": "24.19.4",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "styled-components": "^6.7.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "blogfast",
+    "displayName": "BlogFast",
+    "description": "Connect your blog collection to BlogFast with a limited access token, check its fields and see the articles it published."
+  }
+}
